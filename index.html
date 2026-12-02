@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tower of Hanoi — Interactive DSA Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title-group">
+        <h1>Tower of Hanoi</h1>
+        <p class="subtitle">Move all disks from Peg A to Peg C. Larger disks may never rest on smaller ones.</p>
+      </div>
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-label">Moves</span>
+          <span id="move-count" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Optimal (2ⁿ − 1)</span>
+          <span id="optimal-moves" class="stat-value">7</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Time</span>
+          <span id="timer" class="stat-value">00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Game controls">
+      <div class="control-group">
+        <label for="disk-count">Disks:</label>
+        <input id="disk-count" type="range" min="3" max="8" value="3" />
+        <span id="disk-count-value" class="badge">3</span>
+      </div>
+
+      <div class="control-group buttons">
+        <button id="undo-btn" class="btn btn-secondary" disabled>Undo</button>
+        <button id="reset-btn" class="btn btn-secondary">Reset</button>
+        <button id="solve-btn" class="btn btn-primary">Auto Solve</button>
+      </div>
+
+      <div class="control-group">
+        <label for="speed-select">Speed:</label>
+        <select id="speed-select">
+          <option value="650">Slow</option>
+          <option value="350" selected>Normal</option>
+          <option value="150">Fast</option>
+          <option value="60">Turbo</option>
+        </select>
+      </div>
+    </section>
+
+    <main class="board-wrapper">
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+        Click a peg to pick up its top disk, or drag a top disk to another peg.
+      </div>
+
+      <div class="board" id="board">
+        <div class="peg-container" data-peg="0" tabindex="0" role="button" aria-label="Peg A">
+          <div class="peg-rod"></div>
+          <div class="disks-stack" id="peg-0"></div>
+          <div class="peg-base"></div>
+          <div class="peg-label">Peg A <span class="key-hint">(1)</span></div>
+        </div>
+
+        <div class="peg-container" data-peg="1" tabindex="0" role="button" aria-label="Peg B">
+          <div class="peg-rod"></div>
+          <div class="disks-stack" id="peg-1"></div>
+          <div class="peg-base"></div>
+          <div class="peg-label">Peg B <span class="key-hint">(2)</span></div>
+        </div>
+
+        <div class="peg-container" data-peg="2" tabindex="0" role="button" aria-label="Peg C">
+          <div class="peg-rod"></div>
+          <div class="disks-stack" id="peg-2"></div>
+          <div class="peg-base"></div>
+          <div class="peg-label">Peg C <span class="key-hint">(3)</span></div>
+        </div>
+      </div>
+    </main>
+
+    <section class="history-panel">
+      <div class="history-header">
+        <h2>Move History</h2>
+        <span id="history-summary" class="history-summary">0 moves recorded</span>
+      </div>
+      <ol id="move-history" class="move-history"></ol>
+    </section>
+  </div>
+
+  <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-content">
+      <h2 id="win-title">Puzzle Solved!</h2>
+      <p id="win-message"></p>
+      <div class="modal-actions">
+        <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+        <button id="next-level-btn" class="btn btn-secondary">Try +1 Disk</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
